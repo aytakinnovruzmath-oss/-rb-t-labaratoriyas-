@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Şərbət Laboratoriyası</title>
+<meta name="claude:search" content="Məhlul və faiz artımı mövzusunda 6-cı sinif riyaziyyat oyunu. Sürüşdürücülərlə stəkana şəkər və su əlavə edib müştəri sifarişindəki faiz qatılığını düzəldirsiniz, qiymət artımı sifarişlərini də həll edirsiniz. 8 sifariş, ipucu, ulduz sistemi, şirniyyat rəngləri.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: one play column. Order card on top, beaker or price tags beside the sliders, check button and feedback below. */
+:root {
+  --bg: #eef6ff;
+  --surface: #ffffff;
+  --surface-2: #e4eefc;
+  --fg: #14274a;
+  --muted: #53647f;
+  --line: #cddcf2;
+  --accent: #d6246e;
+  --on-accent: #ffffff;
+  --candy-a: #ff6b8b;
+  --candy-b: #ffb03a;
+  --candy-c: #3ed598;
+  --candy-d: #5aa2ff;
+  --ok: #17824f;
+  --ok-bg: #dcf6e9;
+  --bad: #c0283d;
+  --bad-bg: #fde3e7;
+  --candy-ink: #14274a;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a30; --surface: #172746; --surface-2: #213560; --fg: #eef4ff; --muted: #a9b9d8; --line: #2c4372;
+    --accent: #ff5fa2; --on-accent: #2a0a1a;
+    --ok: #5fe0a2; --ok-bg: #123a2b; --bad: #ff8a9b; --bad-bg: #44172a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a30; --surface: #172746; --surface-2: #213560; --fg: #eef4ff; --muted: #a9b9d8; --line: #2c4372;
+  --accent: #ff5fa2; --on-accent: #2a0a1a;
+  --ok: #5fe0a2; --ok-bg: #123a2b; --bad: #ff8a9b; --bad-bg: #44172a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.5;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+.pill { background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; gap: 6px; align-items: baseline; }
+.pill small { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.pill .st { color: var(--candy-b); }
+.track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.dot { height: 14px; border-radius: 999px; background: var(--surface-2); border: 2px solid transparent; }
+.dot.now { border-color: var(--accent); background: var(--surface); }
+.dot.s3 { background: var(--ok); }
+.dot.s2 { background: var(--candy-b); }
+.dot.s1 { background: var(--candy-a); }
+
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.lvl { font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; color: var(--accent); }
+.problem { font-size: 1.15rem; font-weight: 700; margin: 0; max-width: 60ch; }
+.lab { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; align-items: center; }
+.vis { background: var(--surface-2); border-radius: 18px; padding: 8px; }
+.vis svg { display: block; width: 100%; height: auto; }
+.ctrls { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ctrl label { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; }
+.ctrl output { font-variant-numeric: tabular-nums; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+.total { margin: 0; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 800; border-radius: 999px; padding: 10px 20px; cursor: pointer; border: 2px solid var(--line); background: var(--surface); color: var(--fg); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.note { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-weight: 700; }
+.note.ok { background: var(--ok-bg); color: var(--ok); }
+.note.bad { background: var(--bad-bg); color: var(--bad); }
+.note b { color: var(--fg); }
+.end { text-align: center; align-items: center; }
+.stars { font-size: 2.6rem; letter-spacing: .15em; color: var(--candy-b); }
+.big { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; }
+.review { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.chip { border-radius: 12px; padding: 6px 0; font-weight: 800; background: var(--surface-2); }
+.chip.s3 { background: var(--ok-bg); color: var(--ok); }
+.chip.s2 { outline: 2px solid var(--candy-b); }
+.chip.s1 { background: var(--bad-bg); color: var(--bad); }
+.bit { position: fixed; width: 12px; height: 12px; pointer-events: none; z-index: 20; animation: fly .9s ease-out forwards; }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+@media (max-width: 520px) { .lab { grid-template-columns: 1fr; } .vis { max-width: 240px; margin: 0 auto; width: 100%; } h1 { font-size: 1.45rem; } }
+@media (prefers-reduced-motion: reduce) { .bit { animation: none; } }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>Şərbət Laboratoriyası</h1>
+    <div class="pill"><small>Ulduz</small><span class="st" id="stars">0</span><span>/ 24</span></div>
+  </div>
+  <nav class="track" id="track" aria-label="Sifarişlər"></nav>
+  <main id="stage"></main>
+</div>
+
+<script>
+var ORDERS = [
+  { kind: "mix", total: 200, target: 10, max: 300,
+    text: "Müştəri 200 q, 10%-li şəkər məhlulu sifariş verdi. Stəkana lazım olan şəkəri və suyu qoy.",
+    hint: "Şəkər = ümumi kütlə · faiz. Su = ümumi kütlə − şəkər.",
+    sol: "Şəkər: 200 · 0,1 = 20 q. Su: 200 − 20 = 180 q." },
+  { kind: "mix", total: 500, target: 30, max: 600,
+    text: "Müştəri 500 q, 30%-li şəkər məhlulu istəyir. Stəkana lazım olan şəkəri və suyu qoy.",
+    hint: "500-ün 30%-ni tap, qalanı sudur.",
+    sol: "Şəkər: 500 · 0,3 = 150 q. Su: 500 − 150 = 350 q." },
+  { kind: "addwater", start: { s: 60, w: 240 }, target: 15, max: 600, slider: { label: "Əlavə su (q)", max: 300 },
+    text: "Stəkanda 300 q 20%-li məhlul var. Onu 15%-li etmək üçün neçə qram su əlavə etməlisən?",
+    hint: "Su əlavə edəndə şəkər dəyişmir: 60 q. Bu 60 q yeni məhlulun 15%-i olmalıdır.",
+    sol: "Şəkər: 300 · 0,2 = 60 q. Yeni məhlul: 60 : 0,15 = 400 q. Əlavə su: 400 − 300 = 100 q." },
+  { kind: "price", base: 12, goal: 15, unit: "manat",
+    text: "Kitabın qiyməti 12 manat idi. Qiyməti neçə faiz artırsan, 15 manat olar?",
+    hint: "Əvvəl qiymət fərqini tap: 15 − 12. Sonra fərqi köhnə qiymətə böl.",
+    sol: "Fərq: 15 − 12 = 3 manat. Faiz: 3 : 12 · 100% = 25%." },
+  { kind: "addsugar", start: { s: 20, w: 180 }, target: 28, max: 300, slider: { label: "Əlavə şəkər (q)", max: 150 },
+    text: "Stəkanda 200 q 10%-li məhlul var. Onu 28%-li etmək üçün neçə qram şəkər əlavə etməlisən?",
+    hint: "Şəkər və məhlul eyni qədər artır. Cavabı sınaq yolu ilə də tapa bilərsən, sonra yoxla.",
+    sol: "Şəkər: 20 + 50 = 70 q. Məhlul: 200 + 50 = 250 q. 70 : 250 · 100% = 28%. Əlavə şəkər: 50 q." },
+  { kind: "mix", total: 400, target: 25, max: 500,
+    text: "Müştəri 400 q, 25%-li şəkər məhlulu istəyir. Stəkana lazım olan şəkəri və suyu qoy.",
+    hint: "25% dörddə bir deməkdir.",
+    sol: "Şəkər: 400 · 0,25 = 100 q. Su: 400 − 100 = 300 q." },
+  { kind: "price", base: 80, goal: 92, unit: "manat",
+    text: "Oyuncağın qiyməti 80 manat idi, indi 92 manatdır. Qiymət neçə faiz artıb?",
+    hint: "Artım = 92 − 80. Faiz = artım : 80 · 100%.",
+    sol: "Artım: 92 − 80 = 12 manat. Faiz: 12 : 80 · 100% = 15%." },
+  { kind: "addwater", start: { s: 60, w: 340 }, target: 10, max: 800, slider: { label: "Əlavə su (q)", max: 400 },
+    text: "Stəkanda 400 q 15%-li məhlul var. Onu 10%-li etmək üçün neçə qram su əlavə etməlisən?",
+    hint: "Şəkər 60 q qalır. 60 q yeni məhlulun 10%-i olarsa, məhlul neçə qram olmalıdır?",
+    sol: "Şəkər: 400 · 0,15 = 60 q. Yeni məhlul: 60 : 0,1 = 600 q. Əlavə su: 600 − 400 = 200 q." }
+];
+
+var S, $ = function (id) { return document.getElementById(id); };
+
+function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+function start() { S = { i: 0, st: [], vals: {}, tries: 0, hint: false, done: false, fb: "", fbc: "" }; reset(); }
+function reset() { S.vals = { a: 0, b: 0 }; S.tries = 0; S.hint = false; S.done = false; S.fb = ""; S.fbc = ""; draw(); }
+
+function amounts(o, v) {
+  if (o.kind === "mix") return { s: v.a, w: v.b };
+  if (o.kind === "addwater") return { s: o.start.s, w: o.start.w + v.a };
+  return { s: o.start.s + v.a, w: o.start.w };
+}
+function sliders(o) {
+  if (o.kind === "mix") return [{ k: "a", label: "Şəkər (q)", max: 300, step: 5 }, { k: "b", label: "Su (q)", max: 500, step: 5 }];
+  if (o.kind === "price") return [{ k: "a", label: "Artım (%)", max: 100, step: 1 }];
+  return [{ k: "a", label: o.slider.label, max: o.slider.max, step: 5 }];
+}
+function beaker(o, v) {
+  var m = amounts(o, v), k = 200 / o.max, bot = 228, hs = m.s * k, hw = m.w * k, g = "";
+  for (var n = 100; n <= o.max; n += 100) {
+    var y = bot - n * k;
+    g += '<line x1="56" x2="70" y1="' + y + '" y2="' + y + '" stroke="var(--muted)" stroke-width="2"/>' +
+         '<text x="176" y="' + (y + 4) + '" font-size="12" font-weight="700" fill="var(--muted)">' + n + ' q</text>';
+  }
+  var lab = function (txt, y, h) { return h >= 18 ? '<text x="110" y="' + (y + h / 2 + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#14274a">' + txt + '</text>' : ""; };
+  return '<svg viewBox="0 0 240 250" role="img" aria-label="Stəkan: ' + m.s + ' q şəkər, ' + m.w + ' q su">' +
+    '<defs><clipPath id="gl"><path d="M56 22 L56 212 Q56 228 70 228 L150 228 Q164 228 164 212 L164 22 Z"/></clipPath></defs>' +
+    '<g clip-path="url(#gl)">' +
+    '<rect x="56" y="' + (bot - hs) + '" width="108" height="' + hs + '" fill="var(--candy-a)"/>' +
+    '<rect x="56" y="' + (bot - hs - hw) + '" width="108" height="' + hw + '" fill="var(--candy-d)"/>' +
+    lab("şəkər " + m.s + " q", bot - hs, hs) + lab("su " + m.w + " q", bot - hs - hw, hw) + '</g>' +
+    g + '<path d="M50 20 L50 214 Q50 234 70 234 L150 234 Q170 234 170 214 L170 20" fill="none" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function tags(o, v) {
+  var t = function (x, txt) {
+    return '<g transform="translate(' + x + ' 70)"><path d="M0 14 Q0 0 14 0 L74 0 Q88 0 88 14 L88 76 Q88 90 74 90 L14 90 Q0 90 0 76 Z" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>' +
+      '<circle cx="44" cy="14" r="5" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="2"/>' +
+      '<text x="44" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="var(--fg)">' + txt + '</text>' +
+      '<text x="44" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">manat</text></g>';
+  };
+  return '<svg viewBox="0 0 240 250" role="img" aria-label="Qiymət etiketləri">' + t(10, o.base) + t(142, o.goal) +
+    '<text x="120" y="108" text-anchor="middle" font-size="20" font-weight="800" fill="var(--accent)">→</text>' +
+    '<text x="120" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent)">+' + v.a + '%</text></svg>';
+}
+function visual(o, v) { return o.kind === "price" ? tags(o, v) : beaker(o, v); }
+function totalLine(o, v) {
+  if (o.kind === "price") return "";
+  var m = amounts(o, v);
+  return "Stəkandakı məhlul: " + (m.s + m.w) + " q";
+}
+
+function draw() {
+  var o = ORDERS[S.i], h = "";
+  var sum = S.st.reduce(function (a, b) { return a + (b || 0); }, 0);
+  $("stars").textContent = sum;
+  var tr = "";
+  for (var k = 0; k < ORDERS.length; k++) tr += '<span class="dot' + (S.st[k] ? " s" + S.st[k] : k === S.i ? " now" : "") + '"></span>';
+  $("track").innerHTML = tr;
+
+  h += '<section class="card"><div class="lvl">Sifariş ' + (S.i + 1) + ' / ' + ORDERS.length + '</div>';
+  h += '<p class="problem">' + o.text + '</p>';
+  h += '<div class="lab"><div class="vis" id="vis">' + visual(o, S.vals) + '</div><div class="ctrls">';
+  sliders(o).forEach(function (sl) {
+    h += '<div class="ctrl"><label for="sl-' + sl.k + '">' + sl.label + '<output id="out-' + sl.k + '">' + S.vals[sl.k] + '</output></label>' +
+      '<input type="range" id="sl-' + sl.k + '" data-k="' + sl.k + '" min="0" max="' + sl.max + '" step="' + sl.step + '" value="' + S.vals[sl.k] + '"' + (S.done ? " disabled" : "") + '></div>';
+  });
+  h += '<p class="total" id="tot">' + totalLine(o, S.vals) + '</p></div></div>';
+  if (S.fb) h += '<p class="note ' + S.fbc + '" id="fb">' + S.fb + '</p>';
+  if (S.hint && !S.done) h += '<p class="note"><b>İpucu:</b> ' + o.hint + '</p>';
+  if (S.done) h += '<p class="note ok"><b>Həll:</b> ' + o.sol + '</p>';
+  h += '<div class="row">';
+  if (S.done) h += '<button class="btn main" id="next">' + (S.i === ORDERS.length - 1 ? "Nəticəni gör" : "Növbəti sifariş") + '</button>';
+  else h += '<button class="btn main" id="check">Yoxla</button><button class="btn" id="hint"' + (S.hint ? " disabled" : "") + '>İpucu</button>';
+  h += '</div></section>';
+  $("stage").innerHTML = h;
+
+  var inputs = document.querySelectorAll('input[type=range]');
+  for (var m = 0; m < inputs.length; m++) inputs[m].addEventListener("input", onSlide);
+  if ($("check")) $("check").addEventListener("click", check);
+  if ($("hint")) $("hint").addEventListener("click", function () { S.hint = true; draw(); });
+  if ($("next")) { $("next").addEventListener("click", next); $("next").focus(); }
+}
+function onSlide(e) {
+  var k = e.target.getAttribute("data-k"), o = ORDERS[S.i];
+  S.vals[k] = +e.target.value;
+  $("out-" + k).textContent = S.vals[k];
+  $("vis").innerHTML = visual(o, S.vals);
+  $("tot").textContent = totalLine(o, S.vals);
+}
+function check() {
+  var o = ORDERS[S.i], v = S.vals, ok = false, fb = "";
+  if (o.kind === "price") {
+    var np = o.base * (1 + v.a / 100);
+    ok = Math.abs(np - o.goal) < 0.001;
+    fb = "Bu artımla yeni qiymət " + fmt(np) + " manat olur, hədəf " + o.goal + " manatdır.";
+  } else {
+    var m = amounts(o, v), tot = m.s + m.w, pct = tot ? m.s / tot * 100 : 0;
+    var pctOk = Math.abs(pct - o.target) < 0.01;
+    if (o.kind === "mix") {
+      ok = pctOk && tot === o.total;
+      fb = pctOk ? "Faiz düzgündür, amma ümumi kütlə " + o.total + " q olmalıdır." : "Sənin məhlulun " + fmt(pct) + "%-li oldu, hədəf " + o.target + "%-dir.";
+    } else {
+      ok = pctOk;
+      fb = "Sənin məhlulun " + fmt(pct) + "%-li oldu, hədəf " + o.target + "%-dir.";
+    }
+  }
+  if (ok) {
+    var st = S.tries === 0 ? 3 : S.tries === 1 ? 2 : 1;
+    S.st[S.i] = st; S.done = true;
+    S.fb = "Əla! Bu sifarişdən " + st + " ulduz qazandın."; S.fbc = "ok";
+    draw(); burst();
+  } else {
+    S.tries++; S.fb = fb; S.fbc = "bad"; draw();
+  }
+}
+function next() {
+  if (S.i === ORDERS.length - 1) { finish(); return; }
+  S.i++; reset(); window.scrollTo(0, 0);
+}
+function finish() {
+  var sum = S.st.reduce(function (a, b) { return a + b; }, 0);
+  var rate = sum >= 22 ? 3 : sum >= 16 ? 2 : 1, stars = "";
+  for (var k = 0; k < 3; k++) stars += k < rate ? "★" : "☆";
+  var h = '<section class="card end"><div class="lvl">Laboratoriya tamamlandı</div><div class="stars" aria-label="' + rate + ' ulduz">' + stars + '</div>';
+  h += '<div class="big">' + sum + ' / 24</div><p class="problem">ulduz qazandın.</p><div class="review">';
+  for (var j = 0; j < ORDERS.length; j++) h += '<div class="chip s' + S.st[j] + '">' + (j + 1) + '</div>';
+  h += '</div><p class="note">' + (rate === 3 ? "Əla işdir! Sən məhlul və faiz ustasısan." : rate === 2 ? "Yaxşı nəticədir. İpucu istifadə etdiyin sifarişləri bir də sına." : "Yenidən cəhd et. Hər sınaq səni düzgün cavaba yaxınlaşdırır.") + '</p>';
+  h += '<button class="btn main" id="again">Yenidən oyna</button></section>';
+  $("track").innerHTML = $("track").innerHTML;
+  $("stage").innerHTML = h;
+  $("again").addEventListener("click", start);
+  burst();
+}
+function burst() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cols = ["#ff6b8b", "#ffb03a", "#3ed598", "#5aa2ff"], r = $("stage").getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = Math.min(r.top + 140, window.innerHeight / 2);
+  for (var k = 0; k < 16; k++) {
+    var s = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+    s.className = "bit"; s.style.left = cx + "px"; s.style.top = cy + "px"; s.style.background = cols[k % 4];
+    s.style.borderRadius = k % 2 ? "50%" : "3px";
+    s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    document.body.appendChild(s);
+    setTimeout(function (el) { el.remove(); }.bind(null, s), 950);
+  }
+}
+start();
+</script>
+
+</body></html>
